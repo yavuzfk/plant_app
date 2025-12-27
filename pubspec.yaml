@@ -24,6 +24,9 @@ dependencies:
   # DATA & MODELS
   json_annotation: ^4.9.0    
   freezed_annotation: ^3.1.0
+  
+  # FUNCTIONAL PROGRAMMING
+  dartz: ^0.10.1
 
 
   # DEPENDENCY INJECTION
@@ -31,7 +34,6 @@ dependencies:
   injectable: ^2.3.2
 
   # UI UTILITIES
-  google_fonts: ^6.1.0         
   flutter_svg: ^2.0.9           
   cached_network_image: ^3.3.0  
 
@@ -58,9 +60,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-
-assets:
-  - assets/images/onboarding/
+  
+  assets:
+    - assets/images/onboarding/
 
   # fonts:
   #   - family: Schyler
