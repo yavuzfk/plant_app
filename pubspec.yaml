@@ -35,7 +35,10 @@ dependencies:
 
   # UI UTILITIES
   flutter_svg: ^2.0.9           
-  cached_network_image: ^3.3.0  
+  cached_network_image: ^3.3.0
+  
+  # STORAGE
+  shared_preferences: ^2.2.2
 
   cupertino_icons: ^1.0.8
 
@@ -63,6 +66,9 @@ flutter:
   
   assets:
     - assets/images/onboarding/
+    - assets/images/paywall/
+    - assets/images/home/
+    - assets/images/home/
 
   # fonts:
   #   - family: Schyler
