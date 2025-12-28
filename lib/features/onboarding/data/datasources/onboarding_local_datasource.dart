@@ -19,22 +19,22 @@ class OnboardingLocalDataSourceImpl implements OnboardingLocalDataSource {
     }
   }
 
-  static const List<OnboardingItem> _onboardingData = [
+  static final List<OnboardingItem> _onboardingData = [
     OnboardingItem(
-      imagePath: AppImages.plantWelcome,
+      imagePath: AppImage.welcomePlant.path,
       titlePrefix: 'Welcome to ',
       titleHighlight: 'PlantApp',
       description: 'Identify more than 3000+ plants and 88% accuracy.',
       isWelcomePage: true,
     ),
     OnboardingItem(
-      imagePath: AppImages.plantScan,
+      imagePath: AppImage.onboardingPlantScan.path,
       titlePrefix: 'Take a photo to ',
       titleHighlight: 'identify the plant!',
       description: '',
     ),
     OnboardingItem(
-      imagePath: AppImages.plantCare,
+      imagePath: AppImage.onboardingPlantCare.path,
       titlePrefix: 'Get plant ',
       titleHighlight: 'care guides',
       description: '',
