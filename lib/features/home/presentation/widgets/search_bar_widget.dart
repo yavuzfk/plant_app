@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 
 class SearchBarWidget extends StatelessWidget {
@@ -11,39 +12,39 @@ class SearchBarWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 64,
-        margin: const EdgeInsets.symmetric(horizontal: 24),
+        height: AppConstants.homeSearchBarHeight,
+        margin: const EdgeInsets.symmetric(
+          horizontal: AppConstants.defaultPadding,
+        ),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.backgroundGreyLight,
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
           image: const DecorationImage(
-            image: AssetImage('assets/images/home/search_background.png'),
+            image: AssetImage('assets/images/home/home_search_background.png'),
             fit: BoxFit.cover,
+            alignment: Alignment.center,
           ),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: Colors.white.withOpacity(0.9),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              Icon(
-                Icons.search,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppConstants.spacingLarge,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.search,
+              color: AppColors.textSecondary,
+              size: AppConstants.iconSizeSmall,
+            ),
+            const SizedBox(width: AppConstants.spacingDefault),
+            Text(
+              'Search for plants',
+              style: TextStyle(
+                fontSize: AppConstants.fontSizeSearch,
+                fontWeight: FontWeight.w400,
                 color: AppColors.textSecondary,
-                size: 20,
               ),
-              const SizedBox(width: 12),
-              Text(
-                'Search for plants',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
