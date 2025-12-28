@@ -30,18 +30,18 @@ void main() {
 
         // Assert
         result.fold((failure) => fail('Should return Right'), (items) {
-          expect(items[0].imagePath, AppImages.plantWelcome);
+          expect(items[0].imagePath, AppImage.welcomePlant.path);
           expect(items[0].titlePrefix, 'Welcome to ');
           expect(items[0].titleHighlight, 'PlantApp');
           expect(items[0].description.isNotEmpty, true);
           expect(items[0].isWelcomePage, true);
 
-          expect(items[1].imagePath, AppImages.plantScan);
+          expect(items[1].imagePath, AppImage.onboardingPlantScan.path);
           expect(items[1].titlePrefix, 'Take a photo to ');
           expect(items[1].titleHighlight, 'identify the plant!');
           expect(items[1].isWelcomePage, false);
 
-          expect(items[2].imagePath, AppImages.plantCare);
+          expect(items[2].imagePath, AppImage.onboardingPlantCare.path);
           expect(items[2].titlePrefix, 'Get plant ');
           expect(items[2].titleHighlight, 'care guides');
           expect(items[2].isWelcomePage, false);

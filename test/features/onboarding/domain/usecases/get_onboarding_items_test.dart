@@ -19,15 +19,15 @@ void main() {
   });
 
   final testOnboardingItems = [
-    const OnboardingItem(
-      imagePath: AppImages.plantWelcome,
+    OnboardingItem(
+      imagePath: AppImage.welcomePlant.path,
       titlePrefix: 'Welcome to ',
       titleHighlight: 'PlantApp',
       description: 'Test description',
       isWelcomePage: true,
     ),
-    const OnboardingItem(
-      imagePath: AppImages.plantScan,
+    OnboardingItem(
+      imagePath: AppImage.onboardingPlantScan.path,
       titlePrefix: 'Test ',
       titleHighlight: 'Scan',
       description: '',
