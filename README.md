@@ -6,7 +6,6 @@ A Flutter mobile application for plant identification and care, built as a case 
 
 > - **Dependency Injection**: Due to time constraints, dependency injection with was not fully implemented. Manual DI is used in current implementation.
 > - **Design System Refactoring**: I could not complete all design elements due to time limitations. The current visual state does not fully satisfy my personal standards.
-> - **Documentation**: This README was initially generated with AI assistance and then reviewed and edited by the developer to ensure accuracy and completeness.
 > - **Git Workflow**: To maintain a clean repository structure, I deleted feature branches after merging them into `main`. The full development process and branching history can be viewed in the **Commit History**
 
 ## 📋 Project Overview
