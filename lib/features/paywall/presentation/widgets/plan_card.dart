@@ -19,91 +19,101 @@ class PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppConstants.paywallPlanPaddingHorizontal,
-          vertical: AppConstants.paywallPlanPaddingVertical,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.paywallCardBackground,
-          borderRadius: BorderRadius.circular(AppConstants.paywallBorderRadius),
-          border: Border.all(
-            color: isSelected
-                ? AppColors.primaryGreen
-                : AppColors.paywallCardBorder,
-            width: isSelected
-                ? AppConstants.borderWidthMedium
-                : AppConstants.borderWidthThin,
-          ),
-        ),
-        child: Row(
-          children: [
-            // Radio Button
-            Container(
-              width: AppConstants.paywallRadioButtonSize,
-              height: AppConstants.paywallRadioButtonSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: isSelected
-                      ? AppColors.primaryGreen
-                      : AppColors.paywallCardBorder,
-                  width: AppConstants.borderWidthMedium,
-                ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppConstants.paywallPlanPaddingHorizontal,
+              vertical: AppConstants.paywallPlanPaddingVertical,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.paywallCardBackground,
+              borderRadius: BorderRadius.circular(
+                AppConstants.paywallBorderRadius,
               ),
-              child: isSelected
-                  ? Center(
-                      child: Container(
-                        width: AppConstants.paywallRadioButtonInnerSize,
-                        height: AppConstants.paywallRadioButtonInnerSize,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.primaryGreen,
+              border: Border.all(
+                color: isSelected
+                    ? AppColors.primaryGreen
+                    : AppColors.paywallCardBorder,
+                width: isSelected
+                    ? AppConstants.borderWidthMedium
+                    : AppConstants.borderWidthThin,
+              ),
+            ),
+            child: Row(
+              children: [
+                // Radio Button
+                Container(
+                  width: AppConstants.paywallRadioButtonSize,
+                  height: AppConstants.paywallRadioButtonSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColors.primaryGreen
+                          : AppColors.paywallCardBorder,
+                      width: AppConstants.borderWidthMedium,
+                    ),
+                  ),
+                  child: isSelected
+                      ? Center(
+                          child: Container(
+                            width: AppConstants.paywallRadioButtonInnerSize,
+                            height: AppConstants.paywallRadioButtonInnerSize,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.primaryGreen,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+                const SizedBox(width: AppConstants.spacingDefault),
+
+                // Plan Details
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        plan.name,
+                        style: const TextStyle(
+                          fontSize: AppConstants.fontSizeMedium,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.backgroundLight,
                         ),
                       ),
-                    )
-                  : null,
-            ),
-            const SizedBox(width: AppConstants.spacingDefault),
-
-            // Plan Details
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    plan.name,
-                    style: const TextStyle(
-                      fontSize: AppConstants.fontSizeMedium,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.backgroundLight,
-                    ),
-                  ),
-                  const SizedBox(height: AppConstants.spacingSmall),
-                  Text(
-                    '${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}, ${plan.isAutoRenewable ? 'auto renewable' : 'one-time'}',
-                    style: const TextStyle(
-                      fontSize: AppConstants.fontSizeRegular,
-                      color: AppColors.backgroundLight,
-                    ),
-                  ),
-                  if (plan.trialDays != null) ...[
-                    const SizedBox(height: AppConstants.spacingSmall),
-                    Text(
-                      'First ${plan.trialDays} days free, then ${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}',
-                      style: const TextStyle(
-                        fontSize: AppConstants.fontSizeExtraSmall,
-                        color: AppColors.backgroundLight,
+                      const SizedBox(height: AppConstants.spacingSmall),
+                      Text(
+                        '${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}, ${plan.isAutoRenewable ? 'auto renewable' : 'one-time'}',
+                        style: const TextStyle(
+                          fontSize: AppConstants.fontSizeRegular,
+                          color: AppColors.backgroundLight,
+                        ),
                       ),
-                    ),
-                  ],
-                ],
-              ),
+                      if (plan.trialDays != null) ...[
+                        const SizedBox(height: AppConstants.spacingSmall),
+                        Text(
+                          'First ${plan.trialDays} days free, then ${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}',
+                          style: const TextStyle(
+                            fontSize: AppConstants.fontSizeExtraSmall,
+                            color: AppColors.backgroundLight,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
             ),
-
-            // Discount Badge
-            if (plan.discountPercentage != null)
-              Container(
+          ),
+          // Discount Badge - positioned at top right
+          if (plan.discountPercentage != null)
+            Positioned(
+              top: -AppConstants.spacingMedium,
+              right: AppConstants.spacingLarge,
+              child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppConstants.paywallBadgePaddingHorizontal,
                   vertical: AppConstants.paywallBadgePaddingVertical,
@@ -123,8 +133,8 @@ class PlanCard extends StatelessWidget {
                   ),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
