@@ -15,7 +15,7 @@ class PaywallLocalDataSourceImpl implements PaywallLocalDataSource {
       await Future.delayed(const Duration(milliseconds: 100));
       return Right(_paywallData);
     } catch (e) {
-      //TODO: Do not use hard coded failure message, create proper Failure classes
+      //TODO: Do not use hard coded failure message
 
       return const Left(DataSourceFailure('Failed to load paywall data'));
     }

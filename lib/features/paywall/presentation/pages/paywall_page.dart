@@ -22,9 +22,7 @@ class PaywallPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //TODO: Use get_it or injectable
-    // Manual dependency injection
-    // In production, this would use get_it or injectable
+    //TODO: Use DI
     final dataSource = PaywallLocalDataSourceImpl();
     final repository = PaywallRepositoryImpl(dataSource);
     final useCase = GetPaywallData(repository);

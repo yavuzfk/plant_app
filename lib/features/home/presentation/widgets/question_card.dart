@@ -8,11 +8,7 @@ class QuestionCard extends StatelessWidget {
   final Question question;
   final VoidCallback? onTap;
 
-  const QuestionCard({
-    super.key,
-    required this.question,
-    this.onTap,
-  });
+  const QuestionCard({super.key, required this.question, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +58,15 @@ class QuestionCard extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      stops: const [0.3, 1.0],
+                      stops: const [
+                        AppConstants.gradientStopStart,
+                        AppConstants.gradientStopEnd,
+                      ],
                       colors: [
                         Colors.transparent,
-                        Colors.black.withOpacity(0.75),
+                        Colors.black.withOpacity(
+                          AppConstants.opacityMediumHigh,
+                        ),
                       ],
                     ),
                   ),
@@ -74,20 +75,20 @@ class QuestionCard extends StatelessWidget {
                   bottom: 0,
                   left: 0,
                   right: 0,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppConstants.spacingLarge),
-                  child: Text(
-                    question.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: AppConstants.fontSizeMedium,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.white,
-                      height: 1.3,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppConstants.spacingLarge),
+                    child: Text(
+                      question.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: AppConstants.fontSizeMedium,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.white,
+                        height: AppConstants.lineHeightNormal,
+                      ),
                     ),
                   ),
-                ),
                 ),
               ],
             ),
@@ -97,4 +98,3 @@ class QuestionCard extends StatelessWidget {
     );
   }
 }
-

@@ -56,7 +56,6 @@ class FeatureCard extends StatelessWidget {
   }
 
   Widget _buildIcon() {
-    // Map icon names to actual icons
     IconData iconData;
     switch (feature.icon.toLowerCase()) {
       case 'scan':
