@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 
 class GreetingSection extends StatelessWidget {
@@ -18,23 +19,28 @@ class GreetingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+      padding: const EdgeInsets.fromLTRB(
+        AppConstants.defaultPadding,
+        AppConstants.spacingLarge,
+        AppConstants.defaultPadding,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'Hi, plant lover!',
             style: TextStyle(
-              fontSize: 16,
+              fontSize: AppConstants.fontSizeMedium,
               fontWeight: FontWeight.w400,
               color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppConstants.spacingSmall),
           Text(
             _getGreeting(),
             style: const TextStyle(
-              fontSize: 24,
+              fontSize: AppConstants.fontSizeHeading,
               fontWeight: FontWeight.w700,
               color: AppColors.textMain,
             ),

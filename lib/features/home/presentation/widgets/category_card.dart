@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/features/home/domain/entities/category.dart';
 
@@ -7,11 +8,7 @@ class CategoryCard extends StatelessWidget {
   final Category category;
   final VoidCallback? onTap;
 
-  const CategoryCard({
-    super.key,
-    required this.category,
-    this.onTap,
-  });
+  const CategoryCard({super.key, required this.category, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -19,59 +16,88 @@ class CategoryCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFFF6F6F6),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.backgroundGrey,
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Center(
-                child: CachedNetworkImage(
-                  imageUrl: category.imageUrl,
-                  height: 80,
-                  fit: BoxFit.contain,
-                  placeholder: (context, url) => const SizedBox(
-                    height: 80,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: AppColors.primaryGreen,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final cardWidth = constraints.maxWidth;
+
+            final imageSize = cardWidth * AppConstants.homeCategoryImageSizeRatio;
+
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(
+                AppConstants.defaultBorderRadius,
+              ),
+              child: Stack(
+                children: [
+                  // Image positioned at bottom right - VERY LARGE
+                  Positioned(
+                    bottom: AppConstants.homeCategoryImageOverflow,
+                    right: AppConstants.homeCategoryImageOverflow,
+                    child: CachedNetworkImage(
+                      imageUrl: category.imageUrl,
+                      width: imageSize,
+                      height: imageSize,
+                      fit: BoxFit.contain,
+                      placeholder: (context, url) => SizedBox(
+                        width: imageSize,
+                        height: imageSize,
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                            strokeWidth: AppConstants.elevationLow,
+                            color: AppColors.primaryGreen,
+                          ),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => SizedBox(
+                        width: imageSize,
+                        height: imageSize,
+                        child: Icon(
+                          Icons.image_not_supported_outlined,
+                          color: AppColors.textSecondary,
+                          size: AppConstants.iconSizeError,
+                        ),
                       ),
                     ),
                   ),
-                  errorWidget: (context, url, error) => Container(
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundBlob,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Icon(
-                      Icons.image_not_supported_outlined,
-                      color: AppColors.textSecondary,
-                      size: 32,
+                  // Title positioned at top left with background
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.all(AppConstants.spacingLarge),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            AppColors.backgroundGrey.withOpacity(0.9),
+                            AppColors.backgroundGrey.withOpacity(0.0),
+                          ],
+                        ),
+                      ),
+                      child: Text(
+                        category.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.start,
+                        style: const TextStyle(
+                          fontSize: AppConstants.fontSizeMedium,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textMain,
+                          height: 1.2,
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                category.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textMain,
-                ),
-              ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
   }
 }
-
