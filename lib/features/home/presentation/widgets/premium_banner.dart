@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:plant_app/core/constants/app_constants.dart';
+import 'package:plant_app/core/constants/app_images.dart';
 
 class PremiumBanner extends StatelessWidget {
   final VoidCallback? onTap;
@@ -17,8 +18,8 @@ class PremiumBanner extends StatelessWidget {
         height: AppConstants.homePremiumBannerHeight,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppConstants.paywallBorderRadius),
-          image: const DecorationImage(
-            image: AssetImage('assets/images/home/home_premium_box.png'),
+          image: DecorationImage(
+            image: AppImage.homePremiumBox.assetImage,
             fit: BoxFit.fill,
           ),
         ),

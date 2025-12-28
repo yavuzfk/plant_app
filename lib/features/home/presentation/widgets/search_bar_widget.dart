@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:plant_app/core/constants/app_constants.dart';
+import 'package:plant_app/core/constants/app_images.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 
 class SearchBarWidget extends StatelessWidget {
@@ -19,8 +20,8 @@ class SearchBarWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.backgroundGreyLight,
           borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
-          image: const DecorationImage(
-            image: AssetImage('assets/images/home/home_search_background.png'),
+          image: DecorationImage(
+            image: AppImage.homeSearchBackground.assetImage,
             fit: BoxFit.cover,
             alignment: Alignment.center,
           ),
@@ -50,4 +51,3 @@ class SearchBarWidget extends StatelessWidget {
     );
   }
 }
-

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:plant_app/core/constants/app_constants.dart';
+import 'package:plant_app/core/constants/app_images.dart';
 import 'package:plant_app/core/router/app_router.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/core/widgets/error_state_widget.dart';
@@ -81,10 +82,7 @@ class _PaywallView extends StatelessWidget {
           body: Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: const AssetImage(
-                  //TODO: Update image path dont use hardcoded path
-                  'assets/images/paywall/paywall_plant.png',
-                ),
+                image: AppImage.paywallPlant.assetImage,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
                   Colors.black.withOpacity(

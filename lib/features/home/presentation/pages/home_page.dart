@@ -61,9 +61,7 @@ class HomeView extends StatelessWidget {
             return ErrorStateWidget(
               errorMessage: state.errorMessage,
               onRetry: () {
-                context.read<HomeBloc>().add(
-                      const HomeEvent.loadHomeData(),
-                    );
+                context.read<HomeBloc>().add(const HomeEvent.loadHomeData());
               },
             );
           }
@@ -72,7 +70,8 @@ class HomeView extends StatelessWidget {
             slivers: [
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: MediaQuery.of(context).padding.top +
+                  height:
+                      MediaQuery.of(context).padding.top +
                       AppConstants.spacingLarge,
                 ),
               ),
@@ -101,7 +100,8 @@ class HomeView extends StatelessWidget {
               _buildCategoriesSection(context, state, screenWidth),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: MediaQuery.of(context).padding.bottom +
+                  height:
+                      MediaQuery.of(context).padding.bottom +
                       AppConstants.homeBottomSpacing,
                 ),
               ),
@@ -119,10 +119,12 @@ class HomeView extends StatelessWidget {
           backgroundColor: AppColors.primaryGreen,
           elevation: AppConstants.homeFabElevation,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppConstants.homeFabBorderRadius),
+            borderRadius: BorderRadius.circular(
+              AppConstants.homeFabBorderRadius,
+            ),
           ),
           child: const Icon(
-            Icons.qr_code_scanner,
+            Icons.document_scanner_outlined,
             color: Colors.white,
             size: AppConstants.iconSizeLarge,
           ),
@@ -143,8 +145,8 @@ class HomeView extends StatelessWidget {
     }
 
     // Calculate card width based on screen width for responsiveness
-    final cardWidth = (screenWidth - 60) *
-        AppConstants.homeQuestionCardWidthRatio;
+    final cardWidth =
+        (screenWidth - 60) * AppConstants.homeQuestionCardWidthRatio;
     final cardHeight = cardWidth * AppConstants.homeQuestionCardHeightRatio;
 
     return SliverToBoxAdapter(
@@ -156,9 +158,8 @@ class HomeView extends StatelessWidget {
           ),
           scrollDirection: Axis.horizontal,
           itemCount: state.questions.length,
-          separatorBuilder: (context, index) => const SizedBox(
-            width: AppConstants.spacingDefault,
-          ),
+          separatorBuilder: (context, index) =>
+              const SizedBox(width: AppConstants.spacingDefault),
           itemBuilder: (context, index) {
             final question = state.questions[index];
             return SizedBox(
@@ -190,8 +191,7 @@ class HomeView extends StatelessWidget {
       ..sort((a, b) => a.rank.compareTo(b.rank));
 
     // Calculate responsive card dimensions
-    final availableWidth =
-        screenWidth - (AppConstants.defaultPadding * 2);
+    final availableWidth = screenWidth - (AppConstants.defaultPadding * 2);
     final cardWidth = (availableWidth - AppConstants.spacingLarge) / 2;
     final cardHeight = cardWidth * 1.1;
 
