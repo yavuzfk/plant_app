@@ -1,5 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:plant_app/core/router/app_router.dart';
 import 'package:plant_app/core/storage/app_storage.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/features/onboarding/data/datasources/onboarding_local_datasource.dart';
@@ -9,9 +11,9 @@ import 'package:plant_app/features/onboarding/presentation/bloc/onboarding_bloc.
 import 'package:plant_app/features/onboarding/presentation/widgets/onboarding_content.dart';
 import 'package:plant_app/features/onboarding/presentation/widgets/page_indicator.dart';
 import 'package:plant_app/features/onboarding/presentation/widgets/primary_button.dart';
-import 'package:plant_app/features/paywall/presentation/pages/paywall_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+@RoutePage()
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
 
@@ -156,9 +158,7 @@ class __OnboardingViewState extends State<_OnboardingView> {
 
           // Navigate to paywall
           if (context.mounted) {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (_) => const PaywallPage()),
-            );
+            context.router.replace(const PaywallRoute());
           }
         }
       },

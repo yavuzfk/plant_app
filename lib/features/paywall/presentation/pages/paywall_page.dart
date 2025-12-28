@@ -1,8 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:plant_app/core/constants/app_constants.dart';
+import 'package:plant_app/core/router/app_router.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
-import 'package:plant_app/features/home/presentation/pages/home_page.dart';
 import 'package:plant_app/features/paywall/data/datasources/paywall_local_datasource.dart';
 import 'package:plant_app/features/paywall/data/repo/paywall_repository_impl.dart';
 import 'package:plant_app/features/paywall/domain/entities/paywall_data.dart';
@@ -12,6 +13,7 @@ import 'package:plant_app/features/paywall/presentation/widgets/feature_card.dar
 import 'package:plant_app/features/paywall/presentation/widgets/plan_card.dart';
 import 'package:plant_app/features/paywall/presentation/widgets/premium_button.dart';
 
+@RoutePage()
 class PaywallPage extends StatelessWidget {
   const PaywallPage({super.key});
 
@@ -230,9 +232,7 @@ class _PaywallView extends StatelessWidget {
       },
       listener: (context, state) {
         if (state.isClosed) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const HomePage()),
-          );
+          context.router.replace(const HomeRoute());
         }
       },
     );
