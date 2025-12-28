@@ -5,6 +5,9 @@ import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/network/api_service.dart';
 import 'package:plant_app/core/network/dio_client.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
+import 'package:plant_app/core/widgets/bottom_nav_item.dart';
+import 'package:plant_app/core/widgets/error_state_widget.dart';
+import 'package:plant_app/core/widgets/loading_widget.dart';
 import 'package:plant_app/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:plant_app/features/home/data/repo/home_repository_impl.dart';
 import 'package:plant_app/features/home/domain/entities/category.dart';
@@ -51,46 +54,17 @@ class HomeView extends StatelessWidget {
       body: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
           if (state.isLoading) {
-            return Center(
-              child: CircularProgressIndicator(color: AppColors.primaryGreen),
-            );
+            return const LoadingWidget();
           }
 
           if (state.hasError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: AppConstants.iconSizeErrorLarge,
-                    color: AppColors.errorColor,
-                  ),
-                  const SizedBox(height: AppConstants.spacingLarge),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppConstants.paywallIconSize,
-                    ),
-                    child: Text(
-                      state.errorMessage ?? 'An error occurred',
-                      style: const TextStyle(
-                        fontSize: AppConstants.fontSizeMedium,
-                        color: AppColors.textSecondary,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: AppConstants.spacingSection),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<HomeBloc>().add(
-                        const HomeEvent.loadHomeData(),
-                      );
-                    },
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
+            return ErrorStateWidget(
+              errorMessage: state.errorMessage,
+              onRetry: () {
+                context.read<HomeBloc>().add(
+                      const HomeEvent.loadHomeData(),
+                    );
+              },
             );
           }
 
@@ -127,7 +101,8 @@ class HomeView extends StatelessWidget {
               _buildCategoriesSection(context, state, screenWidth),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: MediaQuery.of(context).padding.bottom + 100,
+                  height: MediaQuery.of(context).padding.bottom +
+                      AppConstants.homeBottomSpacing,
                 ),
               ),
             ],
@@ -135,21 +110,21 @@ class HomeView extends StatelessWidget {
         },
       ),
       floatingActionButton: SizedBox(
-        width: 64,
-        height: 64,
+        width: AppConstants.homeFabSize,
+        height: AppConstants.homeFabSize,
         child: FloatingActionButton(
           onPressed: () {
             // TODO: Navigate to scanner/camera page
           },
           backgroundColor: AppColors.primaryGreen,
-          elevation: 8,
+          elevation: AppConstants.homeFabElevation,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppConstants.homeFabBorderRadius),
           ),
           child: const Icon(
             Icons.qr_code_scanner,
             color: Colors.white,
-            size: 30,
+            size: AppConstants.iconSizeLarge,
           ),
         ),
       ),
@@ -258,47 +233,40 @@ class HomeView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(Icons.home, 'Home', true),
-          _buildNavItem(Icons.shield_outlined, 'Diagnose', false),
-          const SizedBox(width: AppConstants.homeFabSize),
-          _buildNavItem(Icons.local_florist_outlined, 'My Garden', false),
-          _buildNavItem(Icons.person_outline, 'Profile', false),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNavItem(IconData icon, String label, bool isActive) {
-    return Expanded(
-      child: InkWell(
-        onTap: () {
-          // TODO: Navigate to respective page
-        },
-        child: SizedBox(
-          height: AppConstants.homeBottomNavHeight,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                color:
-                    isActive ? AppColors.primaryGreen : AppColors.borderGrey,
-                size: AppConstants.iconSizeDefault,
-              ),
-              const SizedBox(height: AppConstants.spacingSmall),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: AppConstants.fontSizeSmall,
-                  fontWeight: FontWeight.w500,
-                  color:
-                      isActive ? AppColors.primaryGreen : AppColors.borderGrey,
-                ),
-              ),
-            ],
+          BottomNavItem(
+            icon: Icons.home,
+            label: 'Home',
+            isActive: true,
+            onTap: () {
+              // TODO: Navigate to home
+            },
           ),
-        ),
+          BottomNavItem(
+            icon: Icons.shield_outlined,
+            label: 'Diagnose',
+            isActive: false,
+            onTap: () {
+              // TODO: Navigate to diagnose
+            },
+          ),
+          const SizedBox(width: AppConstants.homeFabSize),
+          BottomNavItem(
+            icon: Icons.local_florist_outlined,
+            label: 'My Garden',
+            isActive: false,
+            onTap: () {
+              // TODO: Navigate to my garden
+            },
+          ),
+          BottomNavItem(
+            icon: Icons.person_outline,
+            label: 'Profile',
+            isActive: false,
+            onTap: () {
+              // TODO: Navigate to profile
+            },
+          ),
+        ],
       ),
     );
   }

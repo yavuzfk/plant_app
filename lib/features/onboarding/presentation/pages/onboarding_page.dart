@@ -1,9 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/router/app_router.dart';
 import 'package:plant_app/core/storage/app_storage.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
+import 'package:plant_app/core/widgets/error_state_widget.dart';
+import 'package:plant_app/core/widgets/loading_widget.dart';
 import 'package:plant_app/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:plant_app/features/onboarding/data/repo/onboarding_repository_impl.dart';
 import 'package:plant_app/features/onboarding/domain/usecases/get_onboarding_items.dart';
@@ -48,39 +51,22 @@ class __OnboardingViewState extends State<_OnboardingView> {
     return BlocConsumer<OnboardingBloc, OnboardingState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return Scaffold(
+          return const Scaffold(
             backgroundColor: AppColors.backgroundBlob,
-            body: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryGreen),
-            ),
+            body: LoadingWidget(),
           );
         }
 
         if (state.errorMessage != null) {
           return Scaffold(
             backgroundColor: AppColors.backgroundBlob,
-            body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(
-                    state.errorMessage!,
-                    style: const TextStyle(fontSize: 16),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<OnboardingBloc>().add(
-                        const OnboardingEvent.loadOnboardingData(),
-                      );
-                    },
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
+            body: ErrorStateWidget(
+              errorMessage: state.errorMessage,
+              onRetry: () {
+                context.read<OnboardingBloc>().add(
+                      const OnboardingEvent.loadOnboardingData(),
+                    );
+              },
             ),
           );
         }
@@ -111,14 +97,19 @@ class __OnboardingViewState extends State<_OnboardingView> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                padding: const EdgeInsets.fromLTRB(
+                  AppConstants.defaultPadding,
+                  0,
+                  AppConstants.defaultPadding,
+                  AppConstants.spacingLarge,
+                ),
                 child: Column(
                   children: [
                     PageIndicator(
                       currentIndex: state.currentIndex,
                       itemCount: state.items.length,
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: AppConstants.onboardingTitleSpacing),
                     PrimaryButton(
                       text: state.currentIndex == 0
                           ? "Get Started"
@@ -130,18 +121,18 @@ class __OnboardingViewState extends State<_OnboardingView> {
                         if (state.currentIndex < state.items.length - 1) {
                           _pageController.animateToPage(
                             state.currentIndex + 1,
-                            duration: const Duration(milliseconds: 300),
+                            duration: AppConstants.pageTransitionDuration,
                             curve: Curves.easeInOut,
                           );
                         }
                       },
                     ),
                     if (state.currentIndex == 0) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppConstants.spacingDefault),
                       _buildTermsText(),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AppConstants.spacingExtraLarge),
                     ] else
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AppConstants.spacingExtraLarge),
                   ],
                 ),
               ),
@@ -169,7 +160,11 @@ class __OnboardingViewState extends State<_OnboardingView> {
     return RichText(
       textAlign: TextAlign.center,
       text: const TextSpan(
-        style: TextStyle(fontSize: 11, color: Color(0xFF9B9B9B), height: 1.5),
+        style: TextStyle(
+          fontSize: AppConstants.fontSizeExtraSmall,
+          color: Color(0xFF9B9B9B),
+          height: AppConstants.lineHeightRelaxed,
+        ),
         children: [
           TextSpan(text: 'By tapping next, you are agreeing to PlantID\n'),
           TextSpan(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 
 class PageIndicator extends StatelessWidget {
@@ -33,12 +34,18 @@ class _IndicatorDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 8,
-      width: 8,
+      duration: AppConstants.pageTransitionDuration,
+      margin: const EdgeInsets.symmetric(
+        horizontal: AppConstants.indicatorDotSpacing,
+      ),
+      height: AppConstants.indicatorDotSize,
+      width: AppConstants.indicatorDotSize,
       decoration: BoxDecoration(
-        color: isActive ? AppColors.textMain : AppColors.textMain.withValues(alpha: 0.3),
+        color: isActive
+            ? AppColors.textMain
+            : AppColors.textMain.withValues(
+                alpha: AppConstants.indicatorDotOpacity,
+              ),
         shape: BoxShape.circle,
       ),
     );

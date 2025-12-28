@@ -12,17 +12,23 @@ class FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: AppConstants.paywallFeatureCardWidth,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppConstants.paywallCardPaddingHorizontal,
+        vertical: AppConstants.paywallCardPaddingVertical,
+      ),
       decoration: BoxDecoration(
         color: AppColors.paywallCardBackground,
         borderRadius: BorderRadius.circular(AppConstants.paywallBorderRadius),
-        border: Border.all(color: AppColors.paywallCardBorder, width: 1),
+        border: Border.all(
+          color: AppColors.paywallCardBorder,
+          width: AppConstants.borderWidthThin,
+        ),
       ),
       child: Row(
         children: [
           // Icon
           _buildIcon(),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppConstants.spacingMedium),
 
           // Text
           Expanded(
@@ -73,7 +79,11 @@ class FeatureCard extends StatelessWidget {
         color: AppColors.paywallCardBorder,
         shape: BoxShape.circle,
       ),
-      child: Icon(iconData, color: AppColors.backgroundLight, size: 18),
+      child: Icon(
+        iconData,
+        color: AppColors.backgroundLight,
+        size: AppConstants.paywallFeatureIconSize,
+      ),
     );
   }
 }

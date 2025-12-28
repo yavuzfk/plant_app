@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/features/onboarding/domain/entities/onboarding_item.dart';
 
@@ -13,20 +14,22 @@ class OnboardingContent extends StatelessWidget {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppConstants.defaultPadding,
+        ),
         child: Column(
           children: [
-            const SizedBox(height: 60),
+            const SizedBox(height: AppConstants.onboardingTopSpacing),
             // Title at top
             _buildTitle(),
             if (item.description.isNotEmpty) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppConstants.spacingDefault),
               _buildDescription(),
             ],
             const Spacer(),
             // Image in center/bottom - larger
             _buildImage(size),
-            const SizedBox(height: 40),
+            const SizedBox(height: AppConstants.onboardingBottomSpacing),
           ],
         ),
       ),
@@ -38,11 +41,11 @@ class OnboardingContent extends StatelessWidget {
       textAlign: TextAlign.center,
       text: TextSpan(
         style: const TextStyle(
-          fontSize: 32,
+          fontSize: AppConstants.fontSizeOnboardingTitle,
           fontWeight: FontWeight.w800,
           color: AppColors.textMain,
-          height: 1.2,
-          letterSpacing: -0.5,
+          height: AppConstants.lineHeightCompact,
+          letterSpacing: AppConstants.letterSpacingTight,
         ),
         children: [
           TextSpan(text: item.titlePrefix),
@@ -51,7 +54,7 @@ class OnboardingContent extends StatelessWidget {
             style: const TextStyle(
               decoration: TextDecoration.underline,
               decorationColor: AppColors.textMain,
-              decorationThickness: 2.5,
+              decorationThickness: AppConstants.borderWidthThick,
             ),
           ),
         ],
@@ -61,15 +64,17 @@ class OnboardingContent extends StatelessWidget {
 
   Widget _buildDescription() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppConstants.onboardingHorizontalPadding,
+      ),
       child: Text(
         item.description,
         textAlign: TextAlign.center,
         style: const TextStyle(
-          fontSize: 17,
+          fontSize: AppConstants.fontSizeSubtitle,
           color: AppColors.textSecondary,
-          height: 1.4,
-          letterSpacing: 0.1,
+          height: AppConstants.lineHeightMedium,
+          letterSpacing: AppConstants.letterSpacingLoose,
         ),
       ),
     );

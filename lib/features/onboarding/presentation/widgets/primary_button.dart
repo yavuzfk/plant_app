@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 
 class PrimaryButton extends StatelessWidget {
@@ -11,7 +12,7 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: AppConstants.defaultButtonHeight,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
@@ -19,15 +20,15 @@ class PrimaryButton extends StatelessWidget {
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
           ),
         ),
         child: Text(
           text,
           style: const TextStyle(
-            fontSize: 16,
+            fontSize: AppConstants.fontSizeMedium,
             fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
+            letterSpacing: AppConstants.letterSpacingButton,
           ),
         ),
       ),

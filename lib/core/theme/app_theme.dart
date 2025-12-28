@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/app_constants.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -19,32 +20,32 @@ class AppTheme {
 
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        fontSize: 28,
+        fontSize: AppConstants.fontSizeTitle,
         fontWeight: FontWeight.w700,
         color: AppColors.textMain,
-        height: 1.3,
+        height: AppConstants.lineHeightNormal,
       ),
       displayMedium: TextStyle(
-        fontSize: 24,
+        fontSize: AppConstants.fontSizeHeading,
         fontWeight: FontWeight.w700,
         color: AppColors.textMain,
       ),
       bodyLarge: TextStyle(
-        fontSize: 16,
+        fontSize: AppConstants.fontSizeMedium,
         fontWeight: FontWeight.w400,
         color: AppColors.textSecondary,
-        height: 1.5,
+        height: AppConstants.lineHeightRelaxed,
       ),
       bodyMedium: TextStyle(
-        fontSize: 14,
+        fontSize: AppConstants.fontSizeBody,
         fontWeight: FontWeight.w400,
         color: AppColors.textSecondary,
       ),
       labelLarge: TextStyle(
-        fontSize: 16,
+        fontSize: AppConstants.fontSizeMedium,
         fontWeight: FontWeight.w600,
         color: Colors.white,
-        letterSpacing: 0.5,
+        letterSpacing: AppConstants.letterSpacingButton,
       ),
     ),
 
@@ -53,9 +54,11 @@ class AppTheme {
         backgroundColor: AppColors.primaryGreen,
         foregroundColor: Colors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        minimumSize: const Size(double.infinity, 56),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: AppConstants.spacingLarge),
+        minimumSize: const Size(double.infinity, AppConstants.defaultButtonHeight),
       ),
     ),
 
