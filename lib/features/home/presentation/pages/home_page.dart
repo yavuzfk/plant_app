@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:plant_app/core/network/api_service.dart';
@@ -5,16 +6,17 @@ import 'package:plant_app/core/network/dio_client.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:plant_app/features/home/data/repo/home_repository_impl.dart';
+import 'package:plant_app/features/home/domain/entities/category.dart';
 import 'package:plant_app/features/home/domain/usecases/get_categories.dart';
 import 'package:plant_app/features/home/domain/usecases/get_questions.dart';
 import 'package:plant_app/features/home/presentation/bloc/home_bloc.dart';
 import 'package:plant_app/features/home/presentation/widgets/category_card.dart';
 import 'package:plant_app/features/home/presentation/widgets/greeting_section.dart';
 import 'package:plant_app/features/home/presentation/widgets/premium_banner.dart';
-import 'package:plant_app/features/home/domain/entities/category.dart';
 import 'package:plant_app/features/home/presentation/widgets/question_card.dart';
 import 'package:plant_app/features/home/presentation/widgets/search_bar_widget.dart';
 
+@RoutePage()
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
