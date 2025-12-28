@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:plant_app/core/constants/app_constants.dart';
 import 'package:plant_app/core/router/app_router.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
+import 'package:plant_app/core/widgets/error_state_widget.dart';
+import 'package:plant_app/core/widgets/loading_widget.dart';
 import 'package:plant_app/features/paywall/data/datasources/paywall_local_datasource.dart';
 import 'package:plant_app/features/paywall/data/repo/paywall_repository_impl.dart';
 import 'package:plant_app/features/paywall/domain/entities/paywall_data.dart';
@@ -43,40 +45,20 @@ class _PaywallView extends StatelessWidget {
         if (state.isLoading) {
           return const Scaffold(
             backgroundColor: AppColors.paywallOverlay,
-            body: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryGreen),
-            ),
+            body: LoadingWidget(),
           );
         }
 
         if (state.errorMessage != null) {
           return Scaffold(
             backgroundColor: AppColors.paywallOverlay,
-            body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(
-                    state.errorMessage!,
-                    style: const TextStyle(
-                      fontSize: AppConstants.fontSizeMedium,
-                      color: AppColors.backgroundLight,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<PaywallBloc>().add(
-                        const PaywallEvent.loadPaywallData(),
-                      );
-                    },
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
+            body: ErrorStateWidget(
+              errorMessage: state.errorMessage,
+              onRetry: () {
+                context.read<PaywallBloc>().add(
+                  const PaywallEvent.loadPaywallData(),
+                );
+              },
             ),
           );
         }
@@ -105,7 +87,9 @@ class _PaywallView extends StatelessWidget {
                 ),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  Colors.black.withOpacity(0.5),
+                  Colors.black.withOpacity(
+                    AppConstants.paywallBackgroundOpacity,
+                  ),
                   BlendMode.darken,
                 ),
               ),
@@ -115,7 +99,7 @@ class _PaywallView extends StatelessWidget {
                 children: [
                   // Close Button
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppConstants.spacingLarge),
                     child: Align(
                       alignment: Alignment.topRight,
                       child: GestureDetector(
@@ -134,7 +118,7 @@ class _PaywallView extends StatelessWidget {
                           child: const Icon(
                             Icons.close,
                             color: AppColors.backgroundLight,
-                            size: 20,
+                            size: AppConstants.paywallCloseIconSize,
                           ),
                         ),
                       ),
@@ -145,7 +129,9 @@ class _PaywallView extends StatelessWidget {
 
                   // Main Content
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppConstants.defaultPadding,
+                    ),
                     child: Column(
                       children: [
                         // Title
@@ -158,7 +144,7 @@ class _PaywallView extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: AppConstants.spacingMedium),
 
                         // Subtitle
                         Text(
@@ -169,7 +155,9 @@ class _PaywallView extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(
+                          height: AppConstants.onboardingTitleSpacing,
+                        ),
 
                         // Features
                         Row(
@@ -177,19 +165,23 @@ class _PaywallView extends StatelessWidget {
                           children: paywallData.features.map((feature) {
                             return Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
+                                horizontal: AppConstants.spacingMedium,
                               ),
                               child: FeatureCard(feature: feature),
                             );
                           }).toList(),
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(
+                          height: AppConstants.onboardingTitleSpacing,
+                        ),
 
                         // Subscription Plans
                         ...paywallData.plans.map((plan) {
                           final isSelected = state.selectedPlanId == plan.id;
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
+                            padding: const EdgeInsets.only(
+                              bottom: AppConstants.spacingLarge,
+                            ),
                             child: PlanCard(
                               plan: plan,
                               isSelected: isSelected,
@@ -201,7 +193,7 @@ class _PaywallView extends StatelessWidget {
                             ),
                           );
                         }),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: AppConstants.spacingSection),
 
                         // Subscription Button
                         PremiumButton(
@@ -212,15 +204,15 @@ class _PaywallView extends StatelessWidget {
                             );
                           },
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppConstants.spacingLarge),
 
                         // Disclaimer
                         _buildDisclaimerText(state.selectedPlanId, paywallData),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppConstants.spacingLarge),
 
                         // Footer Links
                         _buildFooterLinks(),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: AppConstants.spacingSection),
                       ],
                     ),
                   ),
@@ -252,7 +244,7 @@ class _PaywallView extends StatelessWidget {
       style: const TextStyle(
         fontSize: AppConstants.fontSizeSmall,
         color: AppColors.backgroundLight,
-        height: 1.4,
+        height: AppConstants.lineHeightMedium,
       ),
       textAlign: TextAlign.center,
     );

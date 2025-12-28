@@ -20,7 +20,10 @@ class PlanCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppConstants.paywallPlanPaddingHorizontal,
+          vertical: AppConstants.paywallPlanPaddingVertical,
+        ),
         decoration: BoxDecoration(
           color: AppColors.paywallCardBackground,
           borderRadius: BorderRadius.circular(AppConstants.paywallBorderRadius),
@@ -28,29 +31,31 @@ class PlanCard extends StatelessWidget {
             color: isSelected
                 ? AppColors.primaryGreen
                 : AppColors.paywallCardBorder,
-            width: isSelected ? 2 : 1,
+            width: isSelected
+                ? AppConstants.borderWidthMedium
+                : AppConstants.borderWidthThin,
           ),
         ),
         child: Row(
           children: [
             // Radio Button
             Container(
-              width: 20,
-              height: 20,
+              width: AppConstants.paywallRadioButtonSize,
+              height: AppConstants.paywallRadioButtonSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: isSelected
                       ? AppColors.primaryGreen
                       : AppColors.paywallCardBorder,
-                  width: 2,
+                  width: AppConstants.borderWidthMedium,
                 ),
               ),
               child: isSelected
                   ? Center(
                       child: Container(
-                        width: 10,
-                        height: 10,
+                        width: AppConstants.paywallRadioButtonInnerSize,
+                        height: AppConstants.paywallRadioButtonInnerSize,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.primaryGreen,
@@ -59,7 +64,7 @@ class PlanCard extends StatelessWidget {
                     )
                   : null,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppConstants.spacingDefault),
 
             // Plan Details
             Expanded(
@@ -74,7 +79,7 @@ class PlanCard extends StatelessWidget {
                       color: AppColors.backgroundLight,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppConstants.spacingSmall),
                   Text(
                     '${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}, ${plan.isAutoRenewable ? 'auto renewable' : 'one-time'}',
                     style: const TextStyle(
@@ -83,7 +88,7 @@ class PlanCard extends StatelessWidget {
                     ),
                   ),
                   if (plan.trialDays != null) ...[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppConstants.spacingSmall),
                     Text(
                       'First ${plan.trialDays} days free, then ${plan.currency}${plan.price.toStringAsFixed(2)}/${plan.period}',
                       style: const TextStyle(
@@ -100,12 +105,14 @@ class PlanCard extends StatelessWidget {
             if (plan.discountPercentage != null)
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
+                  horizontal: AppConstants.paywallBadgePaddingHorizontal,
+                  vertical: AppConstants.paywallBadgePaddingVertical,
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.primaryGreen,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.paywallBadgeBorderRadius,
+                  ),
                 ),
                 child: Text(
                   'Save ${plan.discountPercentage}',
