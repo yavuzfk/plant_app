@@ -12,10 +12,7 @@ class FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: AppConstants.paywallFeatureCardWidth,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.paywallCardPaddingHorizontal,
-        vertical: AppConstants.paywallCardPaddingVertical,
-      ),
+      padding: const EdgeInsets.all(AppConstants.spacingLarge),
       decoration: BoxDecoration(
         color: AppColors.paywallCardBackground,
         borderRadius: BorderRadius.circular(AppConstants.paywallBorderRadius),
@@ -24,34 +21,34 @@ class FeatureCard extends StatelessWidget {
           width: AppConstants.borderWidthThin,
         ),
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Icon
+          // Icon at top
           _buildIcon(),
-          const SizedBox(width: AppConstants.spacingMedium),
+          const SizedBox(height: AppConstants.spacingDefault),
 
-          // Text
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  feature.title,
-                  style: const TextStyle(
-                    fontSize: AppConstants.fontSizeMedium,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.backgroundLight,
-                  ),
+          // Text below
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                feature.title,
+                style: const TextStyle(
+                  fontSize: AppConstants.fontSizeMedium,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.backgroundLight,
                 ),
-                Text(
-                  feature.description,
-                  style: const TextStyle(
-                    fontSize: AppConstants.fontSizeExtraSmall,
-                    color: AppColors.backgroundLight,
-                  ),
+              ),
+              const SizedBox(height: AppConstants.spacingSmall),
+              Text(
+                feature.description,
+                style: const TextStyle(
+                  fontSize: AppConstants.fontSizeExtraSmall,
+                  color: AppColors.backgroundLight,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),

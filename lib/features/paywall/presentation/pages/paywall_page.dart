@@ -132,15 +132,23 @@ class _PaywallView extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        // Title
-                        Text(
-                          paywallData.title,
-                          style: const TextStyle(
-                            fontSize: AppConstants.fontSizeTitle,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.backgroundLight,
-                          ),
+                        // Title with bold PlantApp
+                        RichText(
                           textAlign: TextAlign.center,
+                          text: const TextSpan(
+                            style: TextStyle(
+                              fontSize: AppConstants.fontSizeTitle,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.backgroundLight,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'PlantApp',
+                                style: TextStyle(fontWeight: FontWeight.w800),
+                              ),
+                              TextSpan(text: ' Premium'),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: AppConstants.spacingMedium),
 
@@ -148,14 +156,13 @@ class _PaywallView extends StatelessWidget {
                         Text(
                           paywallData.subtitle,
                           style: const TextStyle(
-                            fontSize: AppConstants.fontSizeLarge,
+                            fontSize: AppConstants.fontSizeMedium,
+                            fontWeight: FontWeight.w400,
                             color: AppColors.backgroundLight,
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(
-                          height: AppConstants.onboardingTitleSpacing,
-                        ),
+                        const SizedBox(height: AppConstants.spacingSection),
 
                         // Features
                         Row(
@@ -163,15 +170,13 @@ class _PaywallView extends StatelessWidget {
                           children: paywallData.features.map((feature) {
                             return Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: AppConstants.spacingMedium,
+                                horizontal: AppConstants.spacingSmall,
                               ),
                               child: FeatureCard(feature: feature),
                             );
                           }).toList(),
                         ),
-                        const SizedBox(
-                          height: AppConstants.onboardingTitleSpacing,
-                        ),
+                        const SizedBox(height: AppConstants.spacingSection),
 
                         // Subscription Plans
                         ...paywallData.plans.map((plan) {
