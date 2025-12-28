@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
-import 'package:plant_app/features/home/presentation/pages/home_page.dart';
 import 'package:plant_app/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:plant_app/features/onboarding/data/repo/onboarding_repository_impl.dart';
 import 'package:plant_app/features/onboarding/domain/usecases/get_onboarding_items.dart';
@@ -9,6 +8,7 @@ import 'package:plant_app/features/onboarding/presentation/bloc/onboarding_bloc.
 import 'package:plant_app/features/onboarding/presentation/widgets/onboarding_content.dart';
 import 'package:plant_app/features/onboarding/presentation/widgets/page_indicator.dart';
 import 'package:plant_app/features/onboarding/presentation/widgets/primary_button.dart';
+import 'package:plant_app/features/paywall/presentation/pages/paywall_page.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
@@ -148,7 +148,7 @@ class __OnboardingViewState extends State<_OnboardingView> {
       listener: (context, state) {
         if (state.isCompleted) {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const HomePage()),
+            MaterialPageRoute(builder: (_) => const PaywallPage()),
           );
         }
       },
