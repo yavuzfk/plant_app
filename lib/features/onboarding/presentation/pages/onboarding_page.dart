@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:plant_app/core/storage/app_storage.dart';
 import 'package:plant_app/core/theme/app_colors.dart';
 import 'package:plant_app/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:plant_app/features/onboarding/data/repo/onboarding_repository_impl.dart';
@@ -9,6 +10,7 @@ import 'package:plant_app/features/onboarding/presentation/widgets/onboarding_co
 import 'package:plant_app/features/onboarding/presentation/widgets/page_indicator.dart';
 import 'package:plant_app/features/onboarding/presentation/widgets/primary_button.dart';
 import 'package:plant_app/features/paywall/presentation/pages/paywall_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
@@ -145,11 +147,19 @@ class __OnboardingViewState extends State<_OnboardingView> {
           ),
         );
       },
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state.isCompleted) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const PaywallPage()),
-          );
+          // Mark onboarding as completed
+          final prefs = await SharedPreferences.getInstance();
+          final appStorage = AppStorage(prefs);
+          await appStorage.setOnboardingCompleted(true);
+
+          // Navigate to paywall
+          if (context.mounted) {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const PaywallPage()),
+            );
+          }
         }
       },
     );
