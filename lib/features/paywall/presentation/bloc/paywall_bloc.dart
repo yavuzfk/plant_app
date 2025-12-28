@@ -79,8 +79,6 @@ class PaywallBloc extends Bloc<PaywallEvent, PaywallState> {
     _StartSubscription event,
     Emitter<PaywallState> emit,
   ) {
-    // TODO: Implement subscription logic
-    // For now, just close the paywall
     emit(state.copyWith(isClosed: true));
   }
 }

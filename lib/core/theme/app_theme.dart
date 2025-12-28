@@ -15,7 +15,6 @@ class AppTheme {
       surface: Colors.white,
     ),
 
-    // Using system fonts (SF Pro for iOS, Roboto for Android)
     fontFamily: 'SF Pro Text',
 
     textTheme: const TextTheme(
@@ -57,8 +56,13 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
         ),
-        padding: const EdgeInsets.symmetric(vertical: AppConstants.spacingLarge),
-        minimumSize: const Size(double.infinity, AppConstants.defaultButtonHeight),
+        padding: const EdgeInsets.symmetric(
+          vertical: AppConstants.spacingLarge,
+        ),
+        minimumSize: const Size(
+          double.infinity,
+          AppConstants.defaultButtonHeight,
+        ),
       ),
     ),
 

@@ -22,9 +22,7 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //TODO: Use get_it or injectable
-    // Manual dependency injection
-    // In production, this would use get_it or injectable
+    //TODO: Use DI
     final dataSource = OnboardingLocalDataSourceImpl();
     final repository = OnboardingRepositoryImpl(dataSource);
     final useCase = GetOnboardingItems(repository);
@@ -64,8 +62,8 @@ class __OnboardingViewState extends State<_OnboardingView> {
               errorMessage: state.errorMessage,
               onRetry: () {
                 context.read<OnboardingBloc>().add(
-                      const OnboardingEvent.loadOnboardingData(),
-                    );
+                  const OnboardingEvent.loadOnboardingData(),
+                );
               },
             ),
           );
@@ -142,12 +140,10 @@ class __OnboardingViewState extends State<_OnboardingView> {
       },
       listener: (context, state) async {
         if (state.isCompleted) {
-          // Mark onboarding as completed
           final prefs = await SharedPreferences.getInstance();
           final appStorage = AppStorage(prefs);
           await appStorage.setOnboardingCompleted(true);
 
-          // Navigate to paywall
           if (context.mounted) {
             context.router.replace(const PaywallRoute());
           }

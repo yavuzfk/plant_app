@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-/// Asset image paths enum for type-safe image management
 enum AppImage {
   // Onboarding
   welcomePlant,
@@ -15,9 +14,7 @@ enum AppImage {
   paywallPlant,
 }
 
-/// Extension for AppImage enum to provide asset paths and widgets
 extension AppImageExtension on AppImage {
-  /// Returns the asset path for the image
   String get path {
     const basePath = 'assets/images';
     switch (this) {
@@ -41,7 +38,6 @@ extension AppImageExtension on AppImage {
     }
   }
 
-  /// Returns an Image widget with the asset
   Image image({
     BoxFit? fit,
     double? width,
@@ -61,6 +57,5 @@ extension AppImageExtension on AppImage {
     );
   }
 
-  /// Returns an AssetImage for use in DecorationImage
   AssetImage get assetImage => AssetImage(path);
 }

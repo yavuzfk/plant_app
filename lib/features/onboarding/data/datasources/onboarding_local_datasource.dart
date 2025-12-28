@@ -15,7 +15,6 @@ class OnboardingLocalDataSourceImpl implements OnboardingLocalDataSource {
       return Right(_onboardingData);
     } catch (e) {
       return const Left(DataSourceFailure('Failed to load onboarding data'));
-      //TODO: Do not use hard coded failure message, create proper Failure classes
     }
   }
 

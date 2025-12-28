@@ -26,8 +26,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //TODO: Use get_it or injectable
-    // Manual dependency injection
+    //TODO: Use DI
     final dio = DioClient.createDio();
     final apiService = ApiServiceImpl(dio);
     final dataSource = HomeRemoteDataSourceImpl(apiService);
@@ -144,7 +143,6 @@ class HomeView extends StatelessWidget {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
     }
 
-    // Calculate card width based on screen width for responsiveness
     final cardWidth =
         (screenWidth - 60) * AppConstants.homeQuestionCardWidthRatio;
     final cardHeight = cardWidth * AppConstants.homeQuestionCardHeightRatio;

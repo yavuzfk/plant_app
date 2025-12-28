@@ -1,6 +1,8 @@
 class AppConstants {
   AppConstants._();
 
+  //TODO: Sections should be seperated
+
   // Onboarding
   static const int onboardingPageCount = 3;
   static const double onboardingTopSpacing = 60.0;
@@ -104,4 +106,14 @@ class AppConstants {
   static const double indicatorDotSize = 8.0;
   static const double indicatorDotSpacing = 4.0;
   static const double indicatorDotOpacity = 0.3;
+
+  // Opacity Values
+  static const double opacityHigh = 0.9;
+  static const double opacityMediumHigh = 0.75;
+  static const double opacityMedium = 0.3;
+  static const double opacityTransparent = 0.0;
+
+  // Gradient Stops
+  static const double gradientStopStart = 0.3;
+  static const double gradientStopEnd = 1.0;
 }

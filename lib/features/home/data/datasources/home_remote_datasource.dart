@@ -24,7 +24,6 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
     return result.fold((failure) => Left(failure), (response) {
       try {
-        // Parse response data (handle both String and Map)
         final dynamic responseData = response.data is String
             ? jsonDecode(response.data as String)
             : response.data;
@@ -34,9 +33,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
         final categoriesResponse = CategoriesResponse.fromJson(responseMap);
         return Right(categoriesResponse.data);
-      } catch (e, stackTrace) {
-        print('❌ Parse Error: $e');
-        print('❌ Stack Trace: $stackTrace');
+      } catch (e) {
         return Left(DataSourceFailure('Failed to parse categories: $e'));
       }
     });
@@ -48,7 +45,6 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
     return result.fold((failure) => Left(failure), (response) {
       try {
-        // Parse response data (handle both String and List)
         final dynamic responseData = response.data is String
             ? jsonDecode(response.data as String)
             : response.data;

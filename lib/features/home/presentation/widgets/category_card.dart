@@ -23,7 +23,8 @@ class CategoryCard extends StatelessWidget {
           builder: (context, constraints) {
             final cardWidth = constraints.maxWidth;
 
-            final imageSize = cardWidth * AppConstants.homeCategoryImageSizeRatio;
+            final imageSize =
+                cardWidth * AppConstants.homeCategoryImageSizeRatio;
 
             return ClipRRect(
               borderRadius: BorderRadius.circular(
@@ -31,7 +32,6 @@ class CategoryCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  // Image positioned at bottom right - VERY LARGE
                   Positioned(
                     bottom: AppConstants.homeCategoryImageOverflow,
                     right: AppConstants.homeCategoryImageOverflow,
@@ -61,7 +61,6 @@ class CategoryCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Title positioned at top left with background
                   Positioned(
                     top: 0,
                     left: 0,
@@ -73,8 +72,12 @@ class CategoryCard extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            AppColors.backgroundGrey.withOpacity(0.9),
-                            AppColors.backgroundGrey.withOpacity(0.0),
+                            AppColors.backgroundGrey.withOpacity(
+                              AppConstants.opacityHigh,
+                            ),
+                            AppColors.backgroundGrey.withOpacity(
+                              AppConstants.opacityTransparent,
+                            ),
                           ],
                         ),
                       ),
@@ -87,7 +90,7 @@ class CategoryCard extends StatelessWidget {
                           fontSize: AppConstants.fontSizeMedium,
                           fontWeight: FontWeight.w500,
                           color: AppColors.textMain,
-                          height: 1.2,
+                          height: AppConstants.lineHeightCompact,
                         ),
                       ),
                     ),
