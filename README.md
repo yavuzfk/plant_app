@@ -1,4 +1,4 @@
-# PlantApp - Flutter Developer Case Study
+# PlantApp - Example Study
 
 A Flutter mobile application for plant identification and care, built as a case study demonstrating Clean Architecture, BLoC state management, and modern Flutter development practices.
 
